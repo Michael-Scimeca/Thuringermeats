@@ -1,0 +1,14 @@
+{
+  "bgColor": "#c9962e",
+  "bgTransparent": false,
+  "inkColor": "#141926",
+  "borderColor": "#e2b857",
+  "activeBgColor": "#f2ece0",
+  "activeBgTransparent": false,
+  "activeInkColor": "#8b1e24",
+  "activeBorderColor": "#c9962e",
+  "sizePx": 68,
+  "iconScalePct": 110,
+  "borderWidthPx": 1.5,
+  "radiusPct": 50
+}

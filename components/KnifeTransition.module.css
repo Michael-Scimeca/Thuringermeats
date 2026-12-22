@@ -1,0 +1,326 @@
+/* Fullscreen Cleaver Transition Stage */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.oldPageMask {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.oldPageTransform {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.snapshotClip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snapshotWrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 100vh;
+  pointer-events: none;
+}
+
+/* Built-in high-contrast scrub preview overlays so you can test the blade cut on any page */
+.mockOldCream {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 48px;
+  background: radial-gradient(circle at 25% 20%, #faf5ea 0%, #ede3cf 65%, #dfd2b8 100%);
+  color: #14162a;
+}
+
+.mockOldDark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 48px;
+  background: radial-gradient(circle at 20% 20%, #241920 0%, #111322 70%);
+  color: #f3ebdd;
+}
+
+.mockOldInner {
+  max-width: 780px;
+  padding: 40px;
+  border-radius: 10px;
+  border: 2px solid #c9962e;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mockBadge,
+.mockBadgeDark {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font: 800 11px var(--sans);
+  letter-spacing: 0.12em;
+}
+
+.mockBadge {
+  background: #14162a;
+  color: #e2b857;
+}
+
+.mockBadgeDark {
+  background: #b81d18;
+  color: #fff;
+}
+
+.mockTitle,
+.mockTitleDark {
+  margin: 0;
+  font: 700 clamp(30px, 4vw, 52px)/1.05 var(--display);
+}
+
+.mockTitle { color: #14162a; }
+.mockTitleDark { color: #f3ebdd; }
+
+.mockSub,
+.mockSubDark {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.mockSub { color: #43475e; }
+.mockSubDark { color: rgba(243, 235, 221, 0.78); }
+
+.mockGrid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mockGrid > div {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(20, 22, 42, 0.18);
+  background: rgba(255, 255, 255, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mockGrid strong { font-size: 14px; color: #14162a; }
+.mockGrid span { font-size: 12px; color: #5c5e72; }
+
+.cleaverImg {
+  position: fixed;
+  z-index: 2;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  will-change: left, top, transform;
+}
+
+.guidesSvg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Floating Studio Pill (stacked cleanly above Dev Pages & Backgrounds on bottom-left) */
+.openBtn {
+  left: 16px !important;
+  right: auto !important;
+  bottom: 108px !important;
+  z-index: 9995 !important;
+}
+
+.openBtn[data-active="true"] {
+  background: #c21e1a !important;
+  border-color: #ff6b6b !important;
+  color: #fff !important;
+}
+
+/* Studio Drawer */
+.studioPanel {
+  z-index: 9996 !important;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  width: min(370px, calc(100vw - 32px)) !important;
+}
+
+.scrubField input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold);
+  cursor: ew-resize;
+}
+
+.transportRow {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 0.85fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tBtn,
+.tBtnPrimary {
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--cream);
+  font: 700 12px var(--sans);
+  cursor: pointer;
+}
+
+.tBtn:hover,
+.tBtn[data-active="true"] {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  background: rgb(201 150 46 / 0.16);
+}
+
+.tBtnPrimary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--on-gold);
+}
+
+.stopsRow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.stopBtn {
+  min-height: 26px;
+  border-radius: 4px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.04);
+  color: rgb(243 235 221 / 0.78);
+  font: 600 11px var(--sans);
+  cursor: pointer;
+}
+
+.dirPresetRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.dirPresetRow .stopBtn {
+  flex: 1 1 auto;
+  padding: 0 8px;
+}
+
+.stopBtn[data-active="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--on-gold);
+}
+
+.stopBtn:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.skinRow {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+  color: rgb(243 235 221 / 0.72);
+}
+
+.navTestGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.checkRow {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font: 600 12.5px var(--sans);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.checkRow input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gold);
+}
+
+.sliderRow {
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgb(243 235 221 / 0.8);
+}
+
+.sliderRow b {
+  color: var(--gold-light);
+  font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.sliderRow input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--gold);
+}
+
+.selectRow {
+  display: flex !important;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgb(243 235 221 / 0.8);
+}
+
+.selectRow select {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  background: #141826;
+  color: var(--cream);
+  font: 600 12.5px var(--sans);
+}
+
+.footBtns {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+

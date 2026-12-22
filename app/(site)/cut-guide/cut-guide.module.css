@@ -1,0 +1,88 @@
+.page {
+  padding: var(--page-top) var(--edge) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.hero { max-width: 68ch; display: flex; flex-direction: column; gap: var(--space-3); }
+.hero .body-l { color: var(--ink-muted); }
+.hero a { color: var(--gold-text); font-weight: 600; }
+.kicker { font: 13px var(--label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text); }
+.muted { color: var(--ink-muted); font-size: 16px; line-height: 1.65; }
+
+/* Portion Calculator */
+.calcCard {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: var(--space-8);
+  padding: var(--space-6);
+  border: 1px solid var(--border-accent, var(--gold));
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  align-items: center;
+}
+.calcLeft { display: flex; flex-direction: column; gap: var(--space-4); }
+.guidePills { display: flex; flex-wrap: wrap; gap: 8px; }
+.guidePills button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font: 600 13px var(--sans);
+  cursor: pointer;
+}
+.guidePills button[data-active="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+
+.sliderField { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.sliderField strong { color: var(--gold-text); }
+.sliderField input[type="range"] { width: 100%; accent-color: var(--gold); }
+
+.calcResult {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--border-accent, var(--gold));
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.resKicker { font: 12px var(--label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+.resValue { font: 800 clamp(30px, 3.5vw, 42px)/1.1 var(--display); color: var(--gold-text); }
+.resNote { font-size: 14px; line-height: 1.55; color: var(--ink-muted); }
+.resActions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* Chart Section */
+.chartSection {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: var(--space-8) 48px;
+  align-items: center;
+}
+.chartText { display: flex; flex-direction: column; gap: var(--space-4); }
+.primalList { padding-left: 1.2em; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--ink-muted); }
+.primalList strong { color: var(--gold-text); }
+.chartMedia {
+  border: 1px solid var(--border-accent, var(--gold));
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #f2ece0;
+}
+.chartMedia img { width: 100%; height: auto; display: block; }
+
+/* Temp Table */
+.section { display: flex; flex-direction: column; gap: var(--space-4); }
+.tableWrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-raised); }
+.table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table th,
+.table td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+.table th { font: 12px var(--label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text); }
+.table tr:last-child td { border-bottom: 0; }
+.goldCell { color: var(--gold-text); font-weight: 700; }
+
+@media (max-width: 960px) {
+  .calcCard,
+  .chartSection { grid-template-columns: 1fr; }
+}

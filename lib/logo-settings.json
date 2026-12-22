@@ -1,0 +1,22 @@
+{
+  "markSize": 93,
+  "markX": -1,
+  "markY": -3,
+  "gap": 4,
+  "align": "center",
+  "textY": 0,
+  "nameSize": 23.5,
+  "meatsSize": 17.5,
+  "tagSize": 10.5,
+  "tagTracking": 0.05,
+  "tracking": 0.05,
+  "line1": 6,
+  "line2": 5,
+  "ruleWidth": 21,
+  "ruleGap": 2,
+  "ruleThick": 1,
+  "ruleSpace": 1,
+  "phoneScale": 0.67,
+  "ornament": "chain",
+  "ornSize": 8
+}

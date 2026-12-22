@@ -1,0 +1,20 @@
+{
+  "widthPct": 118,
+  "maxHeight": 480,
+  "offsetX": 5,
+  "offsetY": 0,
+  "flip": false,
+  "shadowEnabled": true,
+  "shadowColor": "#000000",
+  "shadowOpacity": 0,
+  "shadowX": -50,
+  "shadowY": 22,
+  "shadowBlur": 28,
+  "groundEnabled": false,
+  "groundColor": "#000000",
+  "groundOpacity": 0.55,
+  "groundWidth": 84,
+  "groundHeight": 24,
+  "groundBlur": 16,
+  "groundY": -10
+}

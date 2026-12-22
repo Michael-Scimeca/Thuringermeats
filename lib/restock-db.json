@@ -1,0 +1,36 @@
+[
+  {
+    "id": "rs-1",
+    "productId": "steaks-bone-in-ribeye-cowboy-cut",
+    "productName": "Bone-In Ribeye (Cowboy Cut)",
+    "customerName": "Sarah Miller",
+    "email": "sarah@example.com",
+    "phone": "(847) 555-0142",
+    "note": "Looking for 4 thick-cut cowboy ribeyes for Saturday dinner",
+    "status": "pending",
+    "createdAt": "2026-12-21T13:10:00.000Z"
+  },
+  {
+    "id": "rs-2",
+    "productId": "roasts-turduckens-boneless",
+    "productName": "Turduckens (Boneless)",
+    "customerName": "Mike Kowalski",
+    "email": "mike.k@example.com",
+    "phone": "(847) 555-0188",
+    "note": "Need one for holiday gathering — call when back in stock",
+    "status": "pending",
+    "createdAt": "2026-12-20T18:45:00.000Z"
+  },
+  {
+    "id": "rs-3",
+    "productId": "sausages-smoked-thuringer",
+    "productName": "Smoked Thuringer",
+    "customerName": "David Patel",
+    "email": "david.patel@example.com",
+    "phone": "(847) 555-0164",
+    "note": "5 lb batch for family cookout",
+    "status": "pending",
+    "createdAt": "2026-12-19T15:20:00.000Z"
+  }
+]
+

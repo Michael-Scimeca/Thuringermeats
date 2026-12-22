@@ -1,0 +1,9 @@
+.page { padding: var(--page-top) var(--edge) 96px; }
+.page > p { color: var(--ink-muted); margin-top: var(--space-2); }
+.page section { margin-top: 56px; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-6); margin-top: var(--space-4); }
+.pair img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.pair figcaption { display: flex; justify-content: space-between; padding-top: var(--space-2); font-size: 14px; }
+.pair span { display: flex; gap: var(--space-4); }
+.pair a { color: var(--gold-text); font-weight: 600; }
+.more { color: var(--gold-text); font-weight: 600; }

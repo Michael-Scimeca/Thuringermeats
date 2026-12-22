@@ -1,0 +1,116 @@
+/* Shared by every page of the public site. --edge comes from :root (1440px container). */
+.section, .top, .columns, .closing, .faq, .recipe, .category { padding-inline: var(--edge); }
+.section { padding-block: 88px; }
+.section + .section { padding-top: 0; }
+.lead { margin-top: var(--space-3); max-width: 62ch; color: var(--ink-muted); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+
+/* Home: the lit shop front fades into the midnight page */
+.hero { position: relative; display: flex; align-items: flex-start; min-height: min(620px, 72svh); padding: var(--page-top) var(--edge) 64px; overflow: hidden; isolation: isolate; }
+.heroPhoto { z-index: -1; left: auto !important; width: 64% !important; object-fit: cover; object-position: 50% 62%; mask-image: linear-gradient(90deg, transparent, #000 38%); }
+.heroText { max-width: 520px; }
+.heroText :global(.body-l) { margin-top: var(--space-4); max-width: 350px; }
+.today { margin-top: var(--space-4); font-weight: 600; color: var(--gold-text); }
+
+.notice { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-6); padding: var(--space-4) var(--edge); background: var(--gold); color: var(--on-gold); }
+.notice a { font-weight: 600; }
+.notice :focus-visible { outline-color: var(--on-gold); }
+
+.featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-6); margin-top: var(--space-8); list-style: none; }
+.featured a, .recipes a { display: block; text-decoration: none; }
+.featured img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.featured span { display: block; margin-top: var(--space-3); color: var(--gold-text); }
+.featured a:hover span, .recipes a:hover span, .more a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.more { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); column-gap: var(--space-6); margin-top: var(--space-8); list-style: none; border-top: 1px solid var(--line); }
+.more a { display: block; padding: var(--space-3) 0; font-weight: 600; text-decoration: none; }
+
+/* Photo to one edge, text beside it */
+.split { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; }
+.split > img { display: block; width: 100%; height: 100%; max-height: 640px; object-fit: cover; }
+.split > div { padding: 56px var(--edge) 56px clamp(28px, 5vw, 72px); }
+.split p, .split address { margin-top: var(--space-4); max-width: 54ch; }
+.split a:global(.tm-btn) { margin-top: var(--space-6); }
+.split .actions a { margin-top: 0; }
+.split dl { margin-top: var(--space-6); }
+.split[data-flip] { grid-template-columns: 1fr 1fr; }
+.split[data-flip] > img { order: 1; object-position: 50% 45%; }
+.split[data-flip] > div { padding: 56px clamp(28px, 5vw, 72px) 56px var(--edge); }
+.split[data-first] { grid-template-columns: 1.1fr 1fr; align-items: start; gap: var(--space-8) 56px; padding: var(--page-top) var(--edge) 48px; }
+.split[data-first] > img { order: 1; height: auto; max-height: 440px; border-radius: var(--radius-sm); }
+.split[data-first] > div { padding: 0; }
+
+.recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-8); margin-top: var(--space-8); list-style: none; }
+.recipes img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.recipes span { display: block; margin-top: var(--space-4); }
+.recipes p { margin-top: var(--space-2); color: var(--ink-muted); }
+.inset { margin: 0 var(--edge) 88px; }
+
+.visit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-12); padding: 72px var(--edge); }
+.visit address { margin-top: var(--space-4); font-size: 18px; }
+.visit address, .split address { font-style: normal; }
+
+/* Inner pages */
+.top { padding-block: var(--page-top) 48px; }
+.top p { margin-top: var(--space-4); max-width: 62ch; }
+.top a, .prose a:not(:global(.tm-btn)), .faq details a, .recipe a, .split p a { color: var(--gold-text); font-weight: 600; }
+.top :global(.small) { color: var(--ink-muted); }
+.wide { display: block; width: 100%; height: min(520px, 56vw); object-fit: cover; }
+.prose { max-width: calc(68ch + 2 * var(--edge)); padding: 64px var(--edge) 88px; }
+.prose > * + * { margin-top: var(--space-4); }
+.prose h2:not(:first-child) { margin-top: var(--space-12); }
+.prose ul, .recipe ul { padding-left: 20px; }
+.prose li + li, .recipe ul li + li { margin-top: var(--space-2); }
+.prose li::marker, .recipe ul li::marker { color: var(--gold-text); }
+
+.jump { position: sticky; top: 104px; z-index: 2; display: flex; gap: var(--space-6); padding: 0 var(--edge); overflow-x: auto; background: var(--surface); border-block: 1px solid var(--line); }
+.jump a { flex: none; padding: var(--space-3) 0; font-size: 14px; font-weight: 600; text-decoration: none; }
+.jump a:hover { color: var(--gold-text); }
+.category { display: grid; grid-template-columns: 420px 1fr; gap: var(--space-12); align-items: start; padding-block: 64px; }
+.category + .category { border-top: 1px solid var(--line); }
+.category img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.category p { margin-top: var(--space-3); max-width: 62ch; color: var(--ink-muted); }
+.category h3 { margin-top: var(--space-6); color: var(--gold-text); }
+.category ul { columns: 220px 3; column-gap: var(--space-8); margin-top: var(--space-3); list-style: none; }
+.category li { padding: 5px 0; break-inside: avoid; }
+.category li span { display: block; font-size: 14px; color: var(--ink-muted); }
+.closing { padding-block: 72px; }
+.closing p { margin-top: var(--space-3); }
+
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: var(--space-12) 72px; padding-block: 64px; }
+.top + .columns { padding-top: 0; }
+.columns p { margin-top: var(--space-4); max-width: 60ch; }
+.columns dl, .columns ol { margin-top: var(--space-6); }
+.after { margin-top: var(--space-4); }
+.steps { display: grid; gap: var(--space-4); list-style: none; counter-reset: step; }
+.steps li { position: relative; padding-left: 44px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 1px; font: 400 22px/1.1 var(--label); color: var(--gold-text); }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-8) var(--space-6); margin-top: var(--space-8); list-style: none; }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.gallery p { margin-top: var(--space-3); color: var(--gold-text); }
+
+.faq { display: grid; grid-template-columns: 280px 1fr; gap: var(--space-4) var(--space-12); padding-bottom: 64px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { padding: var(--space-4) 0; font-weight: 600; font-size: 18px; cursor: pointer; }
+.faq summary::marker { color: var(--gold-text); }
+.faq details > p { max-width: 65ch; padding-bottom: var(--space-4); }
+.faq details dl { max-width: 480px; margin-bottom: var(--space-6); }
+
+.recipe { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-12); padding-bottom: 88px; }
+.recipe img { display: block; width: 100%; height: auto; }
+.recipe img + img { margin-top: var(--space-6); }
+.recipe > div > * + :not(img) { margin-top: var(--space-4); }
+.recipe h2:not(:first-child) { margin-top: var(--space-8) !important; }
+
+@media (max-width: 900px) {
+  .hero { flex-direction: column; align-items: flex-start; min-height: 0; padding: var(--page-top) var(--edge) 0; }
+  .heroPhoto { position: relative !important; order: 1; inset: auto !important; width: calc(100% + 2 * var(--edge)) !important; height: 300px !important; margin: 0 calc(-1 * var(--edge)); mask-image: linear-gradient(transparent, #000 22%); }
+  .split, .split[data-flip], .split[data-first], .category, .faq, .recipe { grid-template-columns: minmax(0, 1fr); }
+  .split > img { height: auto; max-height: 420px; }
+  .split[data-flip] > img { order: 0; }
+  .split > div, .split[data-flip] > div { padding: 40px var(--edge) 56px; }
+  .split[data-first] > div { padding: 0; }
+  .category { gap: var(--space-6); padding-block: 48px; }
+  .section { padding-block: 64px; }
+}

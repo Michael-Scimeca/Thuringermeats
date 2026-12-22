@@ -1,0 +1,106 @@
+/* FAQ: sticky scroll-spy question index on the left, full expanded answers on the right. */
+
+.hero { padding: var(--page-top) var(--edge) 40px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-12);
+  align-items: start;
+  padding: 0 var(--edge) 88px;
+}
+
+.kicker {
+  font: 13px var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+.side {
+  position: sticky;
+  top: 120px;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+}
+
+.group { margin-top: var(--space-4); }
+
+.group strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: var(--ink);
+  transition: color 0.15s;
+}
+
+.group strong[data-active="true"] { color: var(--gold-text); }
+
+.group ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.group a {
+  display: block;
+  padding: 6px 10px;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+.group a:hover { color: var(--ink); }
+
+.group a[aria-current="location"] {
+  border-left-color: var(--border-accent, var(--gold));
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  color: var(--gold-text);
+  font-weight: 700;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.article {
+  scroll-margin-top: 132px;
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--line);
+}
+
+.article:last-child { border-bottom: 0; }
+
+.article h2 { margin: var(--space-1) 0 var(--space-3); }
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--ink);
+  max-width: 66ch;
+}
+
+.answer a { color: var(--gold-text); font-weight: 600; }
+
+.answer :global(.tm-hours) {
+  max-width: 460px;
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 1020px) {
+  .layout { grid-template-columns: 1fr; gap: var(--space-8); }
+  .side { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group strong, .group a { transition: none; }
+}

@@ -1,0 +1,26 @@
+.screen { display: flex; justify-content: center; align-items: flex-start; min-height: 70vh; padding: var(--page-top) var(--edge) 96px; }
+.panel { width: min(360px, 100%); display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 32px 28px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); text-align: center; }
+.panel h1 { font: 700 26px/1.2 var(--display, var(--serif)); color: var(--ink); }
+.panel p { color: var(--ink-muted); line-height: 1.5; }
+.sub { font-size: 14px; }
+.dots { display: flex; gap: 10px; margin-top: 4px; }
+.dots span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink-muted); }
+.dots span[data-on="true"] { background: var(--gold); border-color: var(--gold); }
+.error { min-height: 21px; font-size: 14px; color: var(--oxblood-text, #e2725b) !important; }
+.pad { display: grid; grid-template-columns: repeat(3, 76px); gap: 10px; }
+.pad button { height: 64px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: 600 24px var(--sans); cursor: pointer; touch-action: manipulation; }
+.pad button:hover:not(:disabled) { border-color: var(--gold); }
+.pad button:active:not(:disabled) { background: var(--gold); color: var(--on-gold); }
+.pad button:disabled { opacity: 0.5; }
+.pad .small { font-size: 15px; }
+.panel :global(.tm-btn) { width: 100%; justify-content: center; }
+.foot { font-size: 13px; }
+.foot button, .barActions button { border: 0; background: none; padding: 0; color: var(--gold-text); font: 600 13px var(--sans); text-decoration: underline; cursor: pointer; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px var(--edge); border-bottom: 1px solid var(--line); background: var(--surface-raised); color: var(--ink); font-size: 14px; }
+.who { display: flex; align-items: center; gap: 10px; }
+.who img, .initial { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.initial { display: grid; place-items: center; background: var(--gold); color: var(--on-gold); font-weight: 700; }
+.who em { font-style: normal; color: var(--ink-muted); text-transform: capitalize; }
+.barActions { display: flex; gap: 18px; }
+.barActions button { font-size: 14px; }

@@ -1,0 +1,234 @@
+.page {
+  padding: var(--page-top) var(--edge) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 72ch;
+}
+.header .body-l { color: var(--ink-muted); }
+
+.kicker {
+  font: 13px var(--label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-raised);
+}
+.seg button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font: 600 13px var(--sans);
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+.range {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px var(--sans);
+  color: var(--ink-muted);
+}
+.range input { accent-color: var(--gold); }
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 13px var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Seamless tile stage */
+.tileStage {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  border: 1px solid var(--border-accent, var(--gold));
+  border-radius: var(--radius-sm);
+  background-color: #f2ece0;
+  background-repeat: repeat;
+  overflow: hidden;
+}
+.tileStage[data-colorway="indigo"] {
+  filter: sepia(1) hue-rotate(185deg) saturate(2.4) brightness(0.95);
+}
+.seamCross {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, transparent calc(50% - 0.5px), rgb(201 150 46 / 0.7) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), rgb(201 150 46 / 0.7) 50%, transparent calc(50% + 0.5px));
+}
+
+/* Hero wash + substrate live typography test */
+.heroPreview {
+  position: relative;
+  min-height: 340px;
+  display: grid;
+  place-items: center;
+  padding: 48px 32px;
+  border: 1px solid var(--border-accent, var(--gold));
+  border-radius: var(--radius-sm);
+  background: #f2ece0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.heroSubstrate {
+  position: absolute;
+  inset: 0;
+  background: url(/engravings/paper-substrate.jpg) repeat;
+  background-size: 420px 420px;
+  opacity: 0.7;
+  z-index: -2;
+}
+.heroWashLayer {
+  position: absolute;
+  inset: 0;
+  background: url(/engravings/hero-wash.jpg) center / cover no-repeat;
+  mix-blend-mode: multiply;
+  z-index: -1;
+}
+.heroCopy {
+  max-width: 56ch;
+  text-align: center;
+  color: #14162a;
+}
+.heroKicker {
+  font: 13px var(--label);
+  letter-spacing: 0.14em;
+  color: #7e5a12;
+  margin-bottom: 10px;
+}
+.heroCopy h3 {
+  font: 800 clamp(28px, 3.6vw, 44px)/1.08 var(--display);
+  color: #14162a;
+}
+.heroCopy p:last-child {
+  margin-top: 12px;
+  font: 400 16px/1.6 var(--sans);
+  color: #36384a;
+}
+
+/* Grids & cards */
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+.media {
+  position: relative;
+  width: 100%;
+  background: #f2ece0;
+  border-bottom: 1px solid var(--line);
+}
+.media img {
+  object-fit: contain;
+}
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  flex: 1;
+}
+.cardBody h3 {
+  font: 700 16px/1.3 var(--sans);
+  color: var(--gold-text);
+}
+.cardBody p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+.cardActions {
+  display: flex;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  font: 600 13px var(--sans);
+}
+.cardActions a {
+  color: var(--gold-text);
+  text-decoration: none;
+}
+.cardActions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+  .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .grid2,
+  .grid3,
+  .grid4 { grid-template-columns: 1fr; }
+}
+

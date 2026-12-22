@@ -1,0 +1,17 @@
+{
+  "sms": {
+    "orderConfirmed": "Thuringer Meats: Thanks, {name}! Order {orderNumber} is received for {mode} ({pickupTime}). Cuts are trimmed & weighed to order — we'll text you when your ticket is ready! (847) 253-4111",
+    "orderReady": "Thuringer Meats: Hi {name}, your order {orderNumber} is cut, weighed ({total}) & READY at 624 Arthur Ave, Arlington Heights! Pay when you pick up. Questions? (847) 253-4111",
+    "deliveryEnRoute": "Thuringer Meats: Hi {name}, our refrigerated van is on the way to {address} with order {orderNumber} ({total}). See you soon! (847) 253-4111"
+  },
+  "safetyChecklist": {
+    "privateRepoDone": true,
+    "ownerAdminPinDone": true,
+    "domainAutoRenewDone": true,
+    "holidayHoursChecked": true,
+    "scaleCalibrationDone": false,
+    "dailyBackupExported": false,
+    "updatedAt": null,
+    "updatedBy": null
+  }
+}

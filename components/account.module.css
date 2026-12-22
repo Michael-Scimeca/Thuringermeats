@@ -1,0 +1,24 @@
+/* Pieces of the account dialog and pages that the shared .tm-auth styles don't cover. */
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-top: -4px; font-size: 13px; color: var(--ink-muted); list-style: none; padding: 0; }
+.rules li { display: flex; align-items: center; gap: 6px; }
+.rules li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink-muted); flex: none; }
+.rules li[data-ok="true"] { color: var(--ink); }
+.rules li[data-ok="true"]::before { background: var(--gold); border-color: var(--gold); }
+.optional { font-weight: 400; color: var(--ink-muted); }
+.check { display: flex !important; flex-direction: row !important; align-items: flex-start; gap: 10px; font-weight: 400 !important; font-size: 14px; }
+.check input { width: 18px !important; height: 18px; min-height: 0 !important; margin-top: 2px; accent-color: var(--gold); }
+.ok { padding: var(--space-3); border-left: 3px solid var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); font-size: 14px; color: var(--ink); }
+
+.page { display: flex; justify-content: center; align-items: flex-start; min-height: 60vh; padding: var(--page-top) var(--edge) 96px; }
+.card { width: min(640px, 100%); display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-8); border: 1px solid var(--line); border-radius: var(--radius-md, 8px); background: var(--surface-raised); }
+.card h1 { font: 700 30px/1.15 var(--display, var(--serif)); color: var(--ink); }
+.card p { color: var(--ink-muted); line-height: 1.55; }
+.card label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; color: var(--ink); }
+.card input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--input-ink, var(--ink)); font: inherit; font-weight: 400; }
+.card input:focus { outline: none; border-color: var(--border-accent, var(--gold)); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; margin-bottom: var(--space-6); border: 1px solid var(--gold); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--gold) 10%, transparent); color: var(--ink); font-size: 15px; }
+.banner button { border: 0; background: none; padding: 0; color: var(--gold-text); font: 600 15px var(--sans); text-decoration: underline; cursor: pointer; }
+.banner button:disabled { opacity: 0.6; cursor: wait; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

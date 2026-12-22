@@ -1,0 +1,564 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.kpiCard {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpiCard span {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.kpiCard strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.kpiCard small {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.goldVal { color: var(--gold-text) !important; }
+.greenVal { color: #6ee7a0 !important; }
+
+.subTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.subTab {
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+  font: 600 13.5px var(--sans);
+  cursor: pointer;
+}
+
+.subTab:hover {
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.subTab[data-active] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+.bannerOk {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(76, 194, 106, 0.5);
+  background: rgba(76, 194, 106, 0.12);
+  color: #86efac;
+  font-size: 13.5px;
+}
+
+.bannerErr {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  font-size: 13.5px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card h2 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.muted {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.searchInput,
+.input,
+.textarea {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--input-ink, var(--ink));
+  font: 400 13.5px/1.45 var(--sans);
+}
+
+.searchInput {
+  min-width: 240px;
+}
+
+.searchInput:focus,
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--border-accent, var(--gold));
+}
+
+.segGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.segChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 13px var(--sans);
+  cursor: pointer;
+}
+
+.segChip em {
+  font-style: normal;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--gold-text);
+  font-size: 11.5px;
+}
+
+.segChip:hover,
+.segChip[data-active] {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 15%, var(--surface));
+  color: var(--gold-text);
+}
+
+.segFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.addForm,
+.filterRow,
+.pillRow,
+.themeRow,
+.confirmRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pillBtn {
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font: 600 12px var(--sans);
+  cursor: pointer;
+}
+
+.pillBtn:hover,
+.pillBtn[data-active] {
+  border-color: var(--gold);
+  color: var(--gold-text);
+  background: color-mix(in srgb, var(--gold) 14%, var(--surface));
+}
+
+.ghostBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 13px var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ghostBtn:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold-text);
+}
+
+.miniDanger {
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.08);
+  color: #fca5a5;
+  font: 600 12px var(--sans);
+  cursor: pointer;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.table th {
+  font: 600 11px var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  background: var(--surface);
+}
+
+.subEmail {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* BUILDER */
+.builderGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font: 600 11px var(--label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+.fieldLabel {
+  font: 600 11.5px var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+.highlightsEditor,
+.qrConfig,
+.sendBox {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hlRow {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.5fr auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.checkInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 13px var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.checkInline input {
+  accent-color: var(--gold);
+  width: 16px;
+  height: 16px;
+}
+
+/* LIVE PREVIEW */
+.previewSticky {
+  position: sticky;
+  top: 108px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.previewChrome {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+}
+
+.previewChrome small {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.emailCanvas {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #f5f0e4;
+  color: #1c1917;
+}
+
+.emailHeader {
+  padding: 18px 20px;
+  background: #141926;
+  color: #e2b857;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+  border-bottom: 2px solid #c59834;
+}
+
+.emailCanvas[data-theme="thuringia"] .emailHeader {
+  background: linear-gradient(135deg, #172b22 0%, #141926 100%);
+}
+
+.emailCanvas[data-theme="cream"] .emailHeader {
+  background: #ede4d1;
+  color: #141926;
+}
+
+.emailHeader strong {
+  font-family: var(--label);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+}
+
+.emailHeader span {
+  font: 600 10.5px var(--sans);
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+
+.emailBody {
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.emailBody h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  color: #141926;
+}
+
+.emailBody p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3a352f;
+}
+
+.emailHighlights {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.emailHlCard {
+  padding: 10px 12px;
+  border-left: 3px solid #c59834;
+  background: #ebe4d3;
+  border-radius: 0 4px 4px 0;
+}
+
+.emailHlCard em {
+  display: block;
+  font-style: normal;
+  font: 700 10.5px var(--sans);
+  text-transform: uppercase;
+  color: #8b1e24;
+}
+
+.emailHlCard strong {
+  display: block;
+  font-size: 14px;
+  color: #141926;
+  margin: 2px 0;
+}
+
+.emailHlCard p {
+  font-size: 12.5px;
+}
+
+.emailCtaBtn {
+  align-self: flex-start;
+  padding: 11px 18px;
+  border-radius: 4px;
+  background: #c59834;
+  color: #141926;
+  font: 700 13.5px var(--sans);
+  text-decoration: none;
+}
+
+.emailQrBox {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px dashed #c59834;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.emailQrBox strong {
+  display: block;
+  font-size: 13px;
+  color: #141926;
+}
+
+.emailQrBox p {
+  font-size: 12px;
+  color: #575049;
+}
+
+.emailPs {
+  padding-top: 10px;
+  border-top: 1px solid #dfd6c3;
+  font-size: 12.5px !important;
+}
+
+.emailFoot {
+  padding: 12px 18px;
+  background: #e6ddc9;
+  font-size: 11.5px;
+  color: #575049;
+  text-align: center;
+}
+
+/* SOCIAL / GBP */
+.gbpRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.gbpRow strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.gbpRow code {
+  font-size: 11.5px;
+  color: var(--gold-text);
+  word-break: break-all;
+}
+
+.captionPre {
+  margin: 0;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 13px/1.6 var(--sans);
+  white-space: pre-wrap;
+}
+
+@media (max-width: 1020px) {
+  .builderGrid,
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+  .previewSticky {
+    position: static;
+  }
+  .hlRow {
+    grid-template-columns: 1fr;
+  }
+}
+

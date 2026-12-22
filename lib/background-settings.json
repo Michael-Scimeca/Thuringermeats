@@ -1,0 +1,22 @@
+{
+  "default": {
+    "theme": "dark",
+    "surface": "#14162a",
+    "surfaceRaised": "#14162a",
+    "header": "#14162a",
+    "footer": "#14162a",
+    "line": "#272934",
+    "borderAccent": "#c9962e",
+    "inputInk": "#f3ebdd",
+    "inputPlaceholder": "#9ca3b8"
+  },
+  "pages": {},
+  "navShadow": {
+    "enabled": true,
+    "color": "#000000",
+    "opacity": 0.45,
+    "y": 8,
+    "blur": 24,
+    "spread": 0
+  }
+}
