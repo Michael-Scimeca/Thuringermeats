@@ -54,4 +54,4 @@ ink(bg[212:385, 95:335], "public/patty.png", 4)
 # Cleaver, turned so the cutting edge is level.
 c = Image.open(f"{SITE}/transitions/solingen-cleaver.png").rotate(-37.3, expand=True, resample=Image.BICUBIC)
 c = c.crop(c.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox())
-c.resize((1500, round(c.height * 1500 / c.width)), Image.LANCZOS).save("public/cleaver.png")
+c.save("public/cleaver.png")  # full size: the blade fills the screen

@@ -3,7 +3,7 @@ import { QRCodeSVG } from "qrcode.react";
 import type { ReactNode } from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { C, SANS, SLAB } from "./brand";
-import { Chop, Plate, Seal, Smoke, Stamp, TopLine } from "./parts";
+import { KnifeWipe, Plate, Seal, Smoke, Stamp, TopLine } from "./parts";
 
 const SCENE = 135; // 4.5 s, 8 beats of the tune
 export const TOTAL = SCENE * 3 + 195; // the last scene holds longer so the code can be scanned
@@ -133,9 +133,9 @@ export const MadeInTheShop = () => {
   return (
     <AbsoluteFill style={{ background: C.deep }}>
       <Audio src={staticFile("score.wav")} />
-      {f < mid ? <Chop at={SCENE} from={<Brats />} to={<Smoked />} />
-        : f < mid + SCENE ? <Chop at={SCENE * 2} from={<Smoked />} to={<TriplePlay />} />
-          : <Chop at={SCENE * 3} from={<TriplePlay />} to={<Visit />} />}
+      {f < mid ? <KnifeWipe at={SCENE} from={<Brats />} to={<Smoked />} />
+        : f < mid + SCENE ? <KnifeWipe at={SCENE * 2} from={<Smoked />} to={<TriplePlay />} />
+          : <KnifeWipe at={SCENE * 3} from={<TriplePlay />} to={<Visit />} />}
     </AbsoluteFill>
   );
 };

@@ -1,4 +1,4 @@
-"""Writes public/score.wav: an original two-beat tune with chops on the cuts. Needs numpy.
+"""Writes public/score.wav: an original two-beat tune with a blade slide on each scene change. Needs numpy.
 Tempo is set so a scene is 8 beats (4.5 s at 30 fps = 135 frames)."""
 import wave, numpy as np
 
@@ -34,13 +34,11 @@ def thud(d=0.25, f0=130, f1=48):
     f = f1 + (f0 - f1) * np.exp(-t * 28)
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 16)
 
-def chop():
-    t = np.arange(int(SR * 0.9)) / SR
-    knock = lowpass(rng.normal(0, 1, len(t)), 1800) * np.exp(-t * 60) * 1.6
-    ring = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in
-               [(2140, .10, 9), (3370, .07, 12), (4920, .05, 15), (6810, .03, 20)])
-    body = np.pad(thud(0.35, 190, 52), (0, len(t) - int(SR * 0.35))) * 1.3
-    return knock + ring + body
+def steel(d=1.0):
+    """Soft ring of a blade being drawn, no knock."""
+    t = np.arange(int(SR * d)) / SR
+    env = np.minimum(1, t / 0.12) * np.exp(-t * 4.5)
+    return env * sum(a * np.sin(2 * np.pi * f * t) for f, a in [(2140, .5), (3370, .35), (4920, .22), (6810, .12)])
 
 def swish(d=0.3):
     n = int(SR * d); t = np.linspace(0, 1, n)
@@ -62,8 +60,8 @@ for s in range(4):
 for j, m in enumerate([41, 53, 57, 60, 65]):       # last chord
     put(pluck(NOTE(m), 1.6, 0.998), 18.0 + j * 0.02, 0.34, (j - 2) * 0.2)
 
-for cut in (4.5, 9.0, 13.5):                       # cleaver cuts
-    put(swish(), cut - 0.27, 0.20); put(chop(), cut, 0.75); put(swish(0.45), cut + 0.1, 0.10)
+for cut in (4.5, 9.0, 13.5):                       # the knife sliding down
+    put(swish(1.2), cut - 0.6, 0.30); put(steel(), cut - 0.45, 0.07)
 for t in (0.4, 1.5, 2.2, 5.6, 9.9, 10.5, 11.1, 11.9, 14.4):  # titles landing
     put(thud(), t, 0.38)
 

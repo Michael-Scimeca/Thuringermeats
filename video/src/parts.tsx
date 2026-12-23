@@ -92,38 +92,31 @@ export const TopLine = ({ color }: { color: string }) => (
   </div>
 );
 
-const EDGE = 540; // height of the cut line
-const TILT = -4;
+const TILT = -3;
+const KNIFE = { width: 3200, left: -24, pivotX: 984, maskY: 950 }; // maskY: a line inside the steel, just above the edge
 
 /**
- * Cleaver cut. `at` is the frame the blade lands. Before it, the old scene is whole; after it, the
- * two halves slide apart and uncover the new one.
+ * Knife wipe. The cleaver slides down the frame and the new scene shows above its edge, so the
+ * blade itself hides the join. `at` is the frame when the knife is halfway down.
  */
-export const Chop = ({ at, from, to }: { at: number; from: ReactNode; to: ReactNode }) => {
+export const KnifeWipe = ({ at, from, to }: { at: number; from: ReactNode; to: ReactNode }) => {
   const f = useCurrentFrame();
-  const open = interpolate(f, [at + 3, at + 17], [0, 1], { ...clamp, easing: Easing.bezier(0.6, 0, 0.3, 1) });
-  const shake = f >= at && f < at + 6 ? (6 - (f - at)) * 3 * (f % 2 ? 1 : -1) : 0;
-  const rise = Math.tan((TILT * Math.PI) / 180) * 960; // edge height offset at the frame sides
-  const yL = EDGE - rise, yR = EDGE + rise;
-  const drop = interpolate(f, [at - 8, at], [-1500, 0], { ...clamp, easing: Easing.in(Easing.quad) });
+  const start = at - 18, end = at + 18;
+  if (f <= start) return <AbsoluteFill>{from}</AbsoluteFill>;
+  if (f >= end) return <AbsoluteFill>{to}</AbsoluteFill>;
+  const y = interpolate(f, [start, end], [-190, 2110], { ...clamp, easing: Easing.bezier(0.45, 0.1, 0.55, 0.9) });
+  const rise = Math.tan((TILT * Math.PI) / 180) * 960;
   return (
-    <AbsoluteFill style={{ translate: `0px ${shake}px`, scale: shake ? 1.04 : 1 }}>
-      {f >= at ? to : null}
-      {f < at ? from : open < 1 ? (
-        <>
-          <AbsoluteFill style={{ clipPath: `polygon(0 -40px, 1920px -40px, 1920px ${yR}px, 0 ${yL}px)`, translate: `0px ${-open * 760}px` }}>{from}</AbsoluteFill>
-          <AbsoluteFill style={{ clipPath: `polygon(0 ${yL}px, 1920px ${yR}px, 1920px 1120px, 0 1120px)`, translate: `0px ${open * 760}px` }}>{from}</AbsoluteFill>
-        </>
-      ) : null}
-      {f >= at && f < at + 6 ? (
-        <div style={{ position: "absolute", left: -100, width: 2120, top: EDGE - 4, height: 8, background: C.goldLight, rotate: `${TILT}deg`, opacity: interpolate(f, [at, at + 6], [1, 0], clamp), boxShadow: `0 0 40px 10px ${C.gold}` }} />
-      ) : null}
-      {f >= at - 8 && open < 1 ? (
-        <Img
-          src={staticFile("cleaver.png")}
-          style={{ position: "absolute", width: 1720, left: 60, bottom: 1080 - EDGE - 18, rotate: `${TILT}deg`, translate: `0px ${drop - open * 1000}px`, filter: "drop-shadow(0 26px 30px rgba(0,0,0,.55))" }}
-        />
-      ) : null}
+    <AbsoluteFill>
+      {to}
+      <AbsoluteFill style={{ clipPath: `polygon(0 ${y - rise}px, 1920px ${y + rise}px, 1920px 2400px, 0 2400px)` }}>{from}</AbsoluteFill>
+      <Img
+        src={staticFile("cleaver.png")}
+        style={{
+          position: "absolute", width: KNIFE.width, maxWidth: "none", left: KNIFE.left, top: y - KNIFE.maskY, rotate: `${TILT}deg`,
+          transformOrigin: `${KNIFE.pivotX}px ${KNIFE.maskY}px`, filter: "drop-shadow(0 24px 34px rgba(0,0,0,.6))",
+        }}
+      />
     </AbsoluteFill>
   );
 };
