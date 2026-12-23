@@ -1,0 +1,45 @@
+{
+  "id": "weekly-specials",
+  "name": "This week's specials",
+  "purpose": "Gives people a reason to come in this week.",
+  "when": "Post Tuesday, take down Saturday at 4pm",
+  "runs": "dated",
+  "ends": "",
+  "scenes": [
+    {
+      "type": "product",
+      "picture": "brats",
+      "title": [
+        "WEEKLY",
+        "SPECIALS"
+      ],
+      "plate": "HOMEMADE BRATS",
+      "price": {
+        "amount": "$00.00",
+        "unit": "/LB"
+      },
+      "note": "THROUGH SAT, MONTH 00"
+    },
+    {
+      "type": "product",
+      "picture": "smoked-sausage",
+      "title": [
+        "ALSO",
+        "THIS WEEK"
+      ],
+      "plate": "SMOKED SAUSAGE",
+      "price": {
+        "amount": "$00.00",
+        "unit": "/LB"
+      },
+      "note": "THROUGH SAT, MONTH 00",
+      "smoke": true
+    },
+    {
+      "type": "end",
+      "picture": "storefront",
+      "heading": "COME PICK UP",
+      "note": "THROUGH SAT, MONTH 00"
+    }
+  ]
+}

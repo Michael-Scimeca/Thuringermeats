@@ -1,0 +1,44 @@
+{
+  "id": "holiday-preorder",
+  "name": "Holiday preorder",
+  "purpose": "Takes big orders early, so the shop can plan.",
+  "when": "Starts about 4 weeks before the holiday, then weekly reminders",
+  "runs": "dated",
+  "ends": "",
+  "photosNeeded": {
+    "roast": "The holiday roast, cooked and sliced, or tied and ready"
+  },
+  "scenes": [
+    {
+      "type": "product",
+      "picture": "roast",
+      "title": [
+        "HOLIDAY",
+        "ROASTS"
+      ],
+      "plate": "RESERVE YOURS",
+      "note": "Feeds 00"
+    },
+    {
+      "type": "list",
+      "picture": "storefront-dim",
+      "title": "ORDER EARLY",
+      "rows": [
+        [
+          "ORDER BY",
+          "MONTH 00"
+        ],
+        [
+          "PICK UP",
+          "MONTH 00"
+        ]
+      ],
+      "note": "Deposit details here"
+    },
+    {
+      "type": "end",
+      "picture": "storefront",
+      "heading": "CALL TO ORDER"
+    }
+  ]
+}

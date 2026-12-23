@@ -1,0 +1,41 @@
+{
+  "id": "this-weekend",
+  "name": "Come in this weekend",
+  "purpose": "Fills Friday and Saturday.",
+  "when": "Post Thursday, repeat as a Story on Friday",
+  "runs": "dated",
+  "ends": "",
+  "scenes": [
+    {
+      "type": "product",
+      "picture": "brats",
+      "title": [
+        "COME IN",
+        "THIS",
+        "WEEKEND"
+      ],
+      "plate": "HOMEMADE BRATS"
+    },
+    {
+      "type": "list",
+      "picture": "storefront-dim",
+      "title": "GET IT BY SATURDAY",
+      "rows": [
+        [
+          "FRIDAY",
+          "9 TO 5"
+        ],
+        [
+          "SATURDAY",
+          "9 TO 4"
+        ]
+      ],
+      "note": "Closed Sunday"
+    },
+    {
+      "type": "end",
+      "picture": "storefront",
+      "heading": "SEE YOU SATURDAY"
+    }
+  ]
+}

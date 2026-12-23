@@ -1,0 +1,32 @@
+{
+  "id": "party-trays",
+  "name": "Party trays and big orders",
+  "purpose": "Sells larger orders for parties and game days.",
+  "when": "Game days, graduations, November and December",
+  "runs": "dated",
+  "ends": "",
+  "photosNeeded": {
+    "tray": "A finished tray, shot from above"
+  },
+  "scenes": [
+    {
+      "type": "product",
+      "picture": "tray",
+      "title": [
+        "FEEDING",
+        "A CROWD?"
+      ],
+      "plate": "PARTY TRAYS",
+      "price": {
+        "amount": "$00",
+        "unit": "AND UP"
+      },
+      "note": "Feeds 00. Order 0 days ahead."
+    },
+    {
+      "type": "end",
+      "picture": "storefront",
+      "heading": "CALL TO ORDER"
+    }
+  ]
+}

@@ -1,11 +1,9 @@
-"""Writes public/score.wav: an original two-beat tune with a blade slide on each scene change. Needs numpy.
+"""Writes public/score-2.wav to score-4.wav, one per number of scenes: an original two-beat tune with a blade slide on each scene change. Needs numpy.
 Tempo is set so a scene is 8 beats (4.5 s at 30 fps = 135 frames)."""
 import wave, numpy as np
 
-SR, DUR = 48000, 20.0
-N = int(SR * DUR)
+SR = 48000
 rng = np.random.default_rng(1973)
-L, R = np.zeros(N), np.zeros(N)
 BEAT = 4.5 / 8
 
 def put(sig, t, g=1.0, pan=0.0):
@@ -48,27 +46,35 @@ NOTE = lambda m: 440 * 2 ** ((m - 69) / 12)
 # F  C7  F | bass alternates root and fifth, chord answers on the off beats
 bars = [(41, 48, [57, 60, 65]), (41, 48, [57, 60, 65]), (36, 43, [58, 60, 64]), (36, 43, [58, 60, 64]),
         (41, 48, [57, 60, 65]), (46, 41, [58, 62, 65]), (36, 43, [58, 60, 64]), (41, 41, [57, 60, 65])]
-for s in range(4):
-    for b in range(4):
-        root, fifth, ch = bars[(s * 4 + b) % 8]
-        t0 = s * 4.5 + b * 2 * BEAT
-        put(pluck(NOTE(root if b % 2 == 0 else fifth), 0.55), t0, 0.62)
-        for j, m in enumerate(ch):
-            put(pluck(NOTE(m), 0.28, 0.988), t0 + BEAT + j * 0.006, 0.20, (j - 1) * 0.35)
-        br = bandpass(rng.normal(0, 1, int(SR * 0.09)), 3500, 9000) * np.exp(-np.linspace(0, 6, int(SR * 0.09)))
-        put(br, t0 + BEAT, 0.10, 0.2)
-for j, m in enumerate([41, 53, 57, 60, 65]):       # last chord
-    put(pluck(NOTE(m), 1.6, 0.998), 18.0 + j * 0.02, 0.34, (j - 2) * 0.2)
+def write(scenes):
+    global N, L, R
+    last = scenes * 4.5
+    N = int(SR * (last + 3.0)); L, R = np.zeros(N), np.zeros(N)
+    for s in range(scenes):
+        for b in range(4):
+            root, fifth, ch = bars[(s * 4 + b) % 8]
+            t0 = s * 4.5 + b * 2 * BEAT
+            put(pluck(NOTE(root if b % 2 == 0 else fifth), 0.55), t0, 0.62)
+            for j, m in enumerate(ch):
+                put(pluck(NOTE(m), 0.28, 0.988), t0 + BEAT + j * 0.006, 0.20, (j - 1) * 0.35)
+            br = bandpass(rng.normal(0, 1, int(SR * 0.09)), 3500, 9000) * np.exp(-np.linspace(0, 6, int(SR * 0.09)))
+            put(br, t0 + BEAT, 0.10, 0.2)
+    for j, m in enumerate([41, 53, 57, 60, 65]):       # last chord
+        put(pluck(NOTE(m), 1.6, 0.998), last + j * 0.02, 0.34, (j - 2) * 0.2)
 
-for cut in (4.5, 9.0, 13.5):                       # the knife sliding down
-    put(swish(1.2), cut - 0.6, 0.30); put(steel(), cut - 0.45, 0.07)
-for t in (0.4, 1.5, 2.2, 5.6, 9.9, 10.5, 11.1, 11.9, 14.4):  # titles landing
-    put(thud(), t, 0.38)
+    for s in range(1, scenes):                         # the knife sliding down
+        put(swish(1.2), s * 4.5 - 0.6, 0.30); put(steel(), s * 4.5 - 0.45, 0.07)
+    for s in range(scenes):                            # titles landing
+        for t in (0.47, 1.1):
+            put(thud(), s * 4.5 + t, 0.34)
 
-mix = np.stack([L, R], 1)
-fade = np.ones(N); k = int(SR * 0.6); fade[-k:] = np.linspace(1, 0, k)
-mix = np.tanh(mix * fade[:, None] * 1.1)
-mix *= 0.84 / np.abs(mix).max()
-with wave.open("public/score.wav", "wb") as w:
-    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
-    w.writeframes((mix * 32767).astype("<i2").tobytes())
+    mix = np.stack([L, R], 1)
+    fade = np.ones(N); k = int(SR * 0.6); fade[-k:] = np.linspace(1, 0, k)
+    mix = np.tanh(mix * fade[:, None] * 1.1)
+    mix *= 0.62 / np.abs(mix).max()
+    with wave.open(f"public/score-{scenes}.wav", "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((mix * 32767).astype("<i2").tobytes())
+
+for n in (2, 3, 4):
+    write(n)

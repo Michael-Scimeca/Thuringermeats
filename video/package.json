@@ -3,9 +3,12 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts MadeInTheShop out/made-in-the-shop-16x9.mp4"
+    "check": "node tools/ad.mjs check",
+    "ad": "node tools/ad.mjs render",
+    "pictures": "node tools/pictures.mjs"
   },
   "dependencies": {
+    "@fontsource/alfa-slab-one": "5.3.1",
     "@fontsource/raleway": "5.3.1",
     "@remotion/cli": "4.0.551",
     "@remotion/media": "4.0.551",
@@ -17,5 +20,6 @@
   "devDependencies": {
     "@types/react": "19.3.4",
     "typescript": "7.1.2"
-  }
+  },
+  "type": "module"
 }

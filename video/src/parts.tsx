@@ -35,8 +35,8 @@ export const Plate = ({ at, size = 62, children }: { at: number; size?: number; 
   );
 };
 
-/** Round "since 1973" seal. */
-export const Seal = ({ at, style }: { at: number; style: CSSProperties }) => {
+/** Round seal: a small word over a big one. */
+export const Seal = ({ at, words, style }: { at: number; words: [string, string]; style: CSSProperties }) => {
   const f = useCurrentFrame();
   return (
     <div
@@ -50,8 +50,8 @@ export const Seal = ({ at, style }: { at: number; style: CSSProperties }) => {
         ...style,
       }}
     >
-      <div style={{ fontSize: 33 }}>SINCE</div>
-      <div style={{ fontSize: 62, lineHeight: 1.05 }}>1973</div>
+      <div style={{ fontSize: 33 }}>{words[0]}</div>
+      <div style={{ fontSize: 62, lineHeight: 1.05 }}>{words[1]}</div>
     </div>
   );
 };

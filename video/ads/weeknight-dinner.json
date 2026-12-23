@@ -1,0 +1,32 @@
+{
+  "id": "weeknight-dinner",
+  "name": "Weeknight dinner",
+  "purpose": "Sells prepared dinners on slow days.",
+  "when": "Monday to Wednesday, late morning",
+  "runs": "dated",
+  "ends": "",
+  "photosNeeded": {
+    "dinner": "One prepared dinner from the case, heated and plated"
+  },
+  "scenes": [
+    {
+      "type": "product",
+      "picture": "dinner",
+      "title": [
+        "DINNER",
+        "IS DONE"
+      ],
+      "plate": "DINNER NAME",
+      "price": {
+        "amount": "$00.00",
+        "unit": "EACH"
+      },
+      "note": "Serves 0"
+    },
+    {
+      "type": "end",
+      "picture": "storefront",
+      "heading": "PICK UP BY 5"
+    }
+  ]
+}

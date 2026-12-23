@@ -1,0 +1,42 @@
+{
+  "id": "made-in-the-shop",
+  "name": "Made in the shop",
+  "purpose": "Shows what the shop makes itself. No price and no date, so it can always run.",
+  "when": "Any quiet week, the shop TV and the website",
+  "runs": "always",
+  "scenes": [
+    {
+      "type": "product",
+      "picture": "brats",
+      "title": [
+        "MADE IN",
+        "THE SHOP"
+      ],
+      "plate": "HOMEMADE BRATS",
+      "seal": [
+        "SINCE",
+        "1973"
+      ]
+    },
+    {
+      "type": "product",
+      "picture": "smoked-sausage",
+      "title": [
+        "SMOKED",
+        "IN HOUSE"
+      ],
+      "plate": "SMOKED SAUSAGE",
+      "smoke": true
+    },
+    {
+      "type": "cuts",
+      "picture": "beef-chart",
+      "plate": "TRIPLE PLAY BURGER"
+    },
+    {
+      "type": "end",
+      "picture": "storefront",
+      "heading": "COME SEE US"
+    }
+  ]
+}

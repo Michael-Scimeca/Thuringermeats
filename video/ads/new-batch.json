@@ -1,0 +1,28 @@
+{
+  "id": "new-batch",
+  "name": "New or limited batch",
+  "purpose": "Announces a new sausage or a short run.",
+  "when": "Only while it is in the case",
+  "runs": "dated",
+  "ends": "",
+  "photosNeeded": {
+    "new-item": "The new item in the case or on butcher paper"
+  },
+  "scenes": [
+    {
+      "type": "product",
+      "picture": "new-item",
+      "title": [
+        "NEW IN",
+        "THE CASE"
+      ],
+      "plate": "ITEM NAME",
+      "note": "What is in it, in a few words"
+    },
+    {
+      "type": "end",
+      "picture": "storefront",
+      "heading": "COME TRY IT"
+    }
+  ]
+}

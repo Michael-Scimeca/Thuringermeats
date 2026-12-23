@@ -1,0 +1,30 @@
+{
+  "id": "cookout",
+  "name": "Grilling and cookouts",
+  "purpose": "Sells brats and burgers for summer holidays.",
+  "when": "Late April to Labor Day, heaviest in the 7 to 10 days before each holiday",
+  "runs": "dated",
+  "ends": "",
+  "scenes": [
+    {
+      "type": "product",
+      "picture": "brats",
+      "title": [
+        "FIRE UP",
+        "THE GRILL"
+      ],
+      "plate": "HOMEMADE BRATS"
+    },
+    {
+      "type": "cuts",
+      "picture": "beef-chart",
+      "plate": "TRIPLE PLAY BURGER"
+    },
+    {
+      "type": "end",
+      "picture": "storefront",
+      "heading": "GET IT BY SATURDAY",
+      "note": "THROUGH SAT, MONTH 00"
+    }
+  ]
+}
