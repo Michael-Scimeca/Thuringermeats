@@ -1,0 +1,21 @@
+{
+  "name": "thuringer-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts MadeInTheShop out/made-in-the-shop-16x9.mp4"
+  },
+  "dependencies": {
+    "@fontsource/raleway": "5.3.1",
+    "@remotion/cli": "4.0.551",
+    "@remotion/media": "4.0.551",
+    "qrcode.react": "4.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "typescript": "7.1.2"
+  }
+}

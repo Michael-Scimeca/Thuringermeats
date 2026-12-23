@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // The Sanity Studio is its own app with its own dependencies.
     "studio/**",
+    // So is the Remotion video project.
+    "video/**",
   ]),
 ]);
 
